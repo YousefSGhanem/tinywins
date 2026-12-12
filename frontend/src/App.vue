@@ -83,7 +83,7 @@ const modeActionLabel = computed(() =>
 
 function onModeButtonClick() {
   if (isParentMode.value) {
-    isParentMode.value  = false
+    isParentMode.value = false
     pinInput.value = ''
     pinError.value = ''
     return

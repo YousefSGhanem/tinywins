@@ -17,15 +17,6 @@
       </v-btn>
     </v-card-title>
 
-    <v-card-subtitle>
-      <v-chip
-        size="small"
-        variant="tonal"
-        :color="isParentMode ? 'primary' : 'text-primary'"
-      >
-        {{ isParentMode ? 'Parent' : 'Child' }}
-      </v-chip>
-    </v-card-subtitle>
   </v-card>
 
   <v-row>
@@ -232,6 +223,7 @@ function closeDialog() {
 }
 
 function resolveColor(): MemberColor {
+
   if (form.value.roleType === 'PARENT') return 'member-parent'
   if (form.value.color === 'member-parent') return 'member-teal'
   return form.value.color
