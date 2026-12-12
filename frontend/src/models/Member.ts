@@ -23,3 +23,5 @@ export interface Member {
   roleType: RoleType
   avatarKey: AvatarKey
 }
+
+export type MemberInput = Omit<Member, 'id'>
