@@ -7,7 +7,7 @@
       <v-spacer/>
 
       <v-btn
-        v-if="appState.isParentMode"
+        v-if="isParentMode"
         color="secondary"
         variant="flat"
         prepend-icon="mdi-plus"
@@ -21,9 +21,9 @@
       <v-chip
         size="small"
         variant="tonal"
-        :color= "appState.isParentMode ? 'primary' : 'accent' "
+        :color= "isParentMode ? 'primary' : 'accent' "
       >
-        {{ appState.isParentMode ? 'Parent' : 'Child' }}
+        {{ isParentMode ? 'Parent' : 'Child' }}
       </v-chip>
     </v-card-subtitle>
   </v-card>
@@ -134,12 +134,12 @@
 <script setup lang="ts">
 import MemberCard from '../components/MemberCard.vue'
 import {computed, ref, reactive} from 'vue'
-import {appState} from '../state/appState'
+import {isParentMode} from '../state/appState'
 import {membersState} from '../state/membersState'
 import type {Member, RoleType, AvatarKey}  from '../models/Member'
 
 const visibleMembers = computed(() => {
-  if( appState.isParentMode) return membersState.members
+  if( isParentMode.value ) return membersState.members
   return membersState.members.filter(m => m.roleType === 'CHILD')
 })
 
