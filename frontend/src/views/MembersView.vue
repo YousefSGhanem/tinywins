@@ -65,7 +65,7 @@
           :items="roleItems"
         />
 
-        <v-sheet color="transparent" class="mt-2">
+        <v-sheet v-if="form.roleType === 'CHILD'" color="transparent" class="mt-2">
           <v-label class="mb-2 d-block">Color</v-label>
           <v-chip-group
             v-model="form.color"
@@ -136,7 +136,7 @@ import MemberCard from '../components/MemberCard.vue'
 import {computed, ref} from 'vue'
 import {isParentMode} from '../state/appState'
 import {members} from '../state/membersState'
-import type {Member, RoleType, AvatarKey}  from '../models/Member'
+import type {Member, MemberColor, RoleType, AvatarKey}  from '../models/Member'
 
 const visibleMembers = computed(() => {
   if( isParentMode.value ) return members.value
@@ -151,7 +151,7 @@ type MemberForm = Pick<Member, 'name' | 'color' | 'roleType' | 'avatarKey'>
 function createEmptyForm(): MemberForm {
   return {
     name: '',
-    color: 'secondary',
+    color: 'member-teal',   // geändert: war 'secondary'
     roleType: 'CHILD',
     avatarKey: 'star'
   }
@@ -160,10 +160,12 @@ function createEmptyForm(): MemberForm {
 const form = ref<MemberForm>(createEmptyForm())
 
 const roleItems: RoleType[] = ['CHILD', 'PARENT']
-const colorItems = [
-  { label: 'Purple', value: 'primary' },
-  { label: 'Turquoise', value: 'secondary' },
-  { label: 'Coral', value: 'accent' },
+const colorItems: { label: string; value: MemberColor }[] = [
+  { label: 'Teal', value: 'member-teal' },
+  { label: 'Coral', value: 'member-coral' },
+  { label: 'Purple', value: 'member-purple' },
+  { label: 'Sun', value: 'member-sun' },
+  { label: 'Mint', value: 'member-mint' },
 ]
 
 const avatarItems: { label: string; value: AvatarKey; icon: string}[] = [
@@ -229,16 +231,23 @@ function closeDialog() {
   dialogOpen.value = false
 }
 
-function saveMember() {
-  const trimmedName= form.value.name.trim()
-  if(!trimmedName) return
+function resolveColor(): MemberColor {
+  if (form.value.roleType === 'PARENT') return 'member-parent'
+  if (form.value.color === 'member-parent') return 'member-teal'
+  return form.value.color
+}
 
+function saveMember() {
+  const trimmedName = form.value.name.trim()
+  if (!trimmedName) return
+
+  const color = resolveColor()
   if (editingMemberId.value) {
     // Edit mode
     const member = members.value.find(m => m.id === editingMemberId.value)
-    if(!member) return
+    if (!member) return
     member.name = trimmedName
-    member.color = form.value.color
+    member.color = color
     member.roleType = form.value.roleType
     member.avatarKey = form.value.avatarKey
   } else {
@@ -246,12 +255,11 @@ function saveMember() {
     members.value.push({
       id: crypto.randomUUID(),
       name: trimmedName,
-      color: form.value.color,
+      color,
       roleType: form.value.roleType,
       avatarKey: form.value.avatarKey
     })
   }
-
 
   editingMemberId.value = null
   closeDialog()
