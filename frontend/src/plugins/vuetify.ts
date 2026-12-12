@@ -30,6 +30,13 @@ export default createVuetify({
 
           'text-primary': '#2E2E2E',
           'divider-color': '#EBEBEB',
+
+          'member-parent': '#4062BB',
+          'member-teal': '#59C3C3',
+          'member-coral': '#F45B69',
+          'member-purple': '#6C63C7',
+          'member-sun': '#F6C945',
+          'member-mint': '#7DD8B6',
         },
       },
     },
