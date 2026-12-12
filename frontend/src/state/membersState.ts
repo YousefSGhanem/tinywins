@@ -1,4 +1,4 @@
-import { reactive, watch } from 'vue'
+import { ref, watch } from 'vue'
 import type { Member } from '../models/Member'
 
 const defaultMembers: Member[] = [
@@ -22,14 +22,12 @@ function loadMembers(): Member[] {
   }
 }
 
-export const membersState = reactive({
-  members: loadMembers(),
-})
+export const members = ref<Member[]>(loadMembers())
 
 watch(
-  () => membersState.members,
-  (members) => {
-    localStorage.setItem('tinywins-members', JSON.stringify(members))
+  members,
+  (value) => {
+    localStorage.setItem('tinywins-members', JSON.stringify(value))
   },
   { deep: true }
 )

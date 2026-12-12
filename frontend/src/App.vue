@@ -10,14 +10,14 @@
           class="mr-3"
           size="small"
           variant="tonal"
-          :color="appState.isParentMode ? 'primary' : 'accent'"
+          :color=" isParentMode ? 'primary' : 'accent'"
         >
           {{ currentModeLabel }}
         </v-chip>
 
         <v-btn
           variant="flat"
-          :color="appState.isParentMode ? 'accent' : 'primary'"
+          :color=" isParentMode ? 'accent' : 'primary'"
           @click="onModeButtonClick"
         >
           {{ modeActionLabel }}
@@ -67,23 +67,23 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { appState } from './state/appState'
+import { isParentMode, parentPin } from './state/appState'
 
 const pinDialogOpen = ref(false)
 const pinInput = ref('')
 const pinError = ref('')
 
 const currentModeLabel = computed(() =>
-  appState.isParentMode ? 'Parent Mode' : 'Kid Mode'
+  isParentMode.value ? 'Parent Mode' : 'Kid Mode'
 )
 
 const modeActionLabel = computed(() =>
-  appState.isParentMode ? 'Exit Parent Mode' : 'Unlock Parent Mode'
+  isParentMode.value ? 'Exit Parent Mode' : 'Unlock Parent Mode'
 )
 
 function onModeButtonClick() {
-  if (appState.isParentMode) {
-    appState.isParentMode = false
+  if (isParentMode.value) {
+    isParentMode.value  = false
     pinInput.value = ''
     pinError.value = ''
     return
@@ -95,8 +95,8 @@ function onModeButtonClick() {
 }
 
 function confirmPin() {
-  if (pinInput.value === appState.parentPin) {
-    appState.isParentMode = true
+  if (pinInput.value === parentPin) {
+    isParentMode.value = true
     pinDialogOpen.value = false
     pinInput.value = ''
     pinError.value = ''
