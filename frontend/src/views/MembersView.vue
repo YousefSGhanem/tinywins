@@ -8,7 +8,7 @@
 
       <v-btn
         v-if="isParentMode"
-        color="secondary"
+        color="primary"
         variant="flat"
         prepend-icon="mdi-plus"
         @click="openCreateDialog"
@@ -21,7 +21,7 @@
       <v-chip
         size="small"
         variant="tonal"
-        :color= "isParentMode ? 'primary' : 'accent' "
+        :color="isParentMode ? 'primary' : 'text-primary'"
       >
         {{ isParentMode ? 'Parent' : 'Child' }}
       </v-chip>
