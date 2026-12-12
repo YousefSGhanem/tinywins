@@ -1,33 +1,24 @@
-import { ref, watch } from 'vue'
-import type { Member } from '../models/Member'
+import { ref } from 'vue'
+import type { Member, MemberInput } from '../models/Member'
+import * as memberService from '../services/MemberService'
 
-const defaultMembers: Member[] = [
-  { id: 'm1', name: 'Zayneb', color: 'member-teal', roleType: 'CHILD', avatarKey: 'star' },
-  { id: 'm2', name: 'Jamal', color: 'member-orange', roleType: 'CHILD', avatarKey: 'rocket' },
-  { id: 'm3', name: 'Basma', color: 'member-coral', roleType: 'CHILD', avatarKey: 'heart' },
-  { id: 'm4', name: 'Mom', color: 'member-parent', roleType: 'PARENT', avatarKey: 'crown' },
-]
+export const members = ref<Member[]>([])
 
-function loadMembers(): Member[] {
-  const raw = localStorage.getItem('tinywins-members')
-
-  if (!raw) {
-    return defaultMembers
-  }
-
-  try {
-    return JSON.parse(raw) as Member[]
-  } catch {
-    return defaultMembers
-  }
+export async function loadMembers(): Promise<void> {
+  members.value = await memberService.getAll()
 }
 
-export const members = ref<Member[]>(loadMembers())
+export async function addMember(data: MemberInput): Promise<void> {
+  await memberService.create(data)
+  await loadMembers()
+}
 
-watch(
-  members,
-  (value) => {
-    localStorage.setItem('tinywins-members', JSON.stringify(value))
-  },
-  { deep: true }
-)
+export async function updateMember(id: string, data: MemberInput): Promise<void> {
+  await memberService.update(id, data)
+  await loadMembers()
+}
+
+export async function deleteMember(id: string): Promise<void> {
+  await memberService.remove(id)
+  await loadMembers()
+}
