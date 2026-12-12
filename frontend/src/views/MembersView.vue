@@ -133,25 +133,31 @@
 
 <script setup lang="ts">
 import MemberCard from '../components/MemberCard.vue'
-import {computed, ref, reactive} from 'vue'
+import {computed, ref} from 'vue'
 import {isParentMode} from '../state/appState'
-import {membersState} from '../state/membersState'
+import {members} from '../state/membersState'
 import type {Member, RoleType, AvatarKey}  from '../models/Member'
 
 const visibleMembers = computed(() => {
-  if( isParentMode.value ) return membersState.members
-  return membersState.members.filter(m => m.roleType === 'CHILD')
+  if( isParentMode.value ) return members.value
+  return members.value.filter(m => m.roleType === 'CHILD')
 })
 
 
 const dialogOpen = ref(false)
 
-const form = reactive<Pick<Member, 'name' | 'color' | 'roleType' | 'avatarKey'>>({
-  name: '',
-  color: 'secondary',
-  roleType: 'CHILD',
-  avatarKey: 'star'
-})
+type MemberForm = Pick<Member, 'name' | 'color' | 'roleType' | 'avatarKey'>
+
+function createEmptyForm(): MemberForm {
+  return {
+    name: '',
+    color: 'secondary',
+    roleType: 'CHILD',
+    avatarKey: 'star'
+  }
+}
+
+const form = ref<MemberForm>(createEmptyForm())
 
 const roleItems: RoleType[] = ['CHILD', 'PARENT']
 const colorItems = [
@@ -176,22 +182,21 @@ const deleteDialogOpen = ref(false)
 const deletingMemberId = ref< string | null> (null)
 
 function openCreateDialog() {
-  form.name = ''
-  form.color= 'secondary'
-  form.roleType = 'CHILD'
-  form.avatarKey = 'star'
+  form.value = createEmptyForm()
   editingMemberId.value = null
   dialogOpen.value = true
 }
 
 function openEditDialog(memberId: string) {
-  const member = membersState.members.find(m => m.id === memberId)
+  const member = members.value.find(m => m.id === memberId)
   if (!member) return
 
-  form.name = member.name
-  form.color = member.color
-  form.roleType = member.roleType
-  form.avatarKey= member.avatarKey
+  form.value = {
+    name: member.name,
+    color: member.color,
+    roleType: member.roleType,
+    avatarKey: member.avatarKey
+  }
   editingMemberId.value = memberId
   dialogOpen.value = true
 }
@@ -209,13 +214,13 @@ function closeDeleteDialog(){
 function confirmDeleteMember() {
   if (!deletingMemberId.value) return
 
-  const index = membersState.members.findIndex(
+  const index = members.value.findIndex(
     member => member.id === deletingMemberId.value
   )
 
   if (index === -1) return
 
-  membersState.members.splice(index, 1)
+  members.value.splice(index, 1)
 
   closeDeleteDialog()
 }
@@ -225,25 +230,25 @@ function closeDialog() {
 }
 
 function saveMember() {
-  const trimmedName= form.name.trim()
+  const trimmedName= form.value.name.trim()
   if(!trimmedName) return
 
   if (editingMemberId.value) {
     // Edit mode
-    const member = membersState.members.find(m => m.id === editingMemberId.value)
+    const member = members.value.find(m => m.id === editingMemberId.value)
     if(!member) return
-    member.name= trimmedName
-    member.color = form.color
-    member.roleType = form.roleType
-    member.avatarKey= form.avatarKey
+    member.name = trimmedName
+    member.color = form.value.color
+    member.roleType = form.value.roleType
+    member.avatarKey = form.value.avatarKey
   } else {
     // Create mode
-    membersState.members.push({
+    members.value.push({
       id: crypto.randomUUID(),
       name: trimmedName,
-      color: form.color,
-      roleType: form.roleType,
-      avatarKey: form.avatarKey
+      color: form.value.color,
+      roleType: form.value.roleType,
+      avatarKey: form.value.avatarKey
     })
   }
 
