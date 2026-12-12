@@ -125,7 +125,7 @@ The following features are explicitly **not part of the MVP**:
 ## Backend
 
 - Java 17+
-- Spring Boot 3
+- Spring Boot 4.0.3
 - Spring Data JPA
 
 ## Database
