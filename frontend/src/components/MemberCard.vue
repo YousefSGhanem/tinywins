@@ -21,16 +21,17 @@
           v-if="showAdmin"
           icon="mdi-pencil"
           size="small"
-          variant="text"
-          color="text-primary"
+          variant="flat"
+          color="surface"
+          class="mr-1"
           @click="$emit('edit')"
         />
         <v-btn
           v-if="showAdmin"
           icon="mdi-delete"
           size="small"
-          variant="text"
-          color="text-primary"
+          variant="flat"
+          color="surface"
           @click="$emit('delete')"
         />
       </template>
@@ -42,7 +43,7 @@
         color="surface"
         class="mb-4"
       >
-        <v-icon size="48" color="primary">
+        <v-icon size="48" color="black">
           {{ avatarIcon }}
         </v-icon>
       </v-avatar>
@@ -62,11 +63,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { isParentMode } from '../state/appState'
-import type {AvatarKey, RoleType} from '../models/Member'
+import type {AvatarKey, MemberColor, RoleType} from '../models/Member'
 
 const props = defineProps<{
   name: string,
-  color: string,
+  color: MemberColor,
   roleType: RoleType
   avatarKey: AvatarKey
 }>()
