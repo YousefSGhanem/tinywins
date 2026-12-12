@@ -10,14 +10,14 @@
           class="mr-3"
           size="small"
           variant="tonal"
-          :color=" isParentMode ? 'primary' : 'accent'"
+          :color="isParentMode ? 'primary' : 'text-primary'"
         >
           {{ currentModeLabel }}
         </v-chip>
 
         <v-btn
-          variant="flat"
-          :color=" isParentMode ? 'accent' : 'primary'"
+          :variant="isParentMode ? 'outlined' : 'flat'"
+          :color="isParentMode ? 'text-primary' : 'primary'"
           @click="onModeButtonClick"
         >
           {{ modeActionLabel }}
@@ -83,7 +83,7 @@ const modeActionLabel = computed(() =>
 
 function onModeButtonClick() {
   if (isParentMode.value) {
-    isParentMode.value  = false
+    isParentMode.value = false
     pinInput.value = ''
     pinError.value = ''
     return
