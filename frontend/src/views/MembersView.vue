@@ -151,10 +151,11 @@ function createEmptyForm(): MemberForm {
 const form = ref<MemberForm>(createEmptyForm())
 
 const roleItems: RoleType[] = ['CHILD', 'PARENT']
+
 const colorItems: { label: string; value: MemberColor }[] = [
   { label: 'Teal', value: 'member-teal' },
   { label: 'Coral', value: 'member-coral' },
-  { label: 'Purple', value: 'member-purple' },
+  { label: 'Orange', value: 'member-orange' },
   { label: 'Sun', value: 'member-sun' },
   { label: 'Mint', value: 'member-mint' },
 ]

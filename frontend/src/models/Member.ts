@@ -12,7 +12,7 @@ export type MemberColor =
   | 'member-parent'
   | 'member-teal'
   | 'member-coral'
-  | 'member-purple'
+  | 'member-orange'
   | 'member-sun'
   | 'member-mint'
 

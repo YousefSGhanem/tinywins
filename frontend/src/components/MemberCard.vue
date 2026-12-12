@@ -43,7 +43,7 @@
         color="surface"
         class="mb-4"
       >
-        <v-icon size="48" color="primary">
+        <v-icon size="48" color="black">
           {{ avatarIcon }}
         </v-icon>
       </v-avatar>
