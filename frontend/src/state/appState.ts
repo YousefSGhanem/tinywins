@@ -1,7 +1,6 @@
-import {reactive} from "vue"
+import { ref } from "vue"
 
-export const appState = reactive({
-  isParentMode: false,
-  // only for MVP (later i will do it with DB)
-  parentPin: '1234'
-})
+export const isParentMode = ref(false)
+
+//Only for MVP (later this moves to the backend)
+export const parentPin= '1234'

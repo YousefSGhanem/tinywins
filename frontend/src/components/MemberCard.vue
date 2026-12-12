@@ -61,7 +61,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { appState } from '../state/appState'
+import { isParentMode } from '../state/appState'
 import type {AvatarKey, RoleType} from '../models/Member'
 
 const props = defineProps<{
@@ -72,7 +72,7 @@ const props = defineProps<{
 }>()
 
 defineEmits(['edit', 'delete'])
-const showAdmin = computed( () => appState.isParentMode )
+const showAdmin = computed( () => isParentMode.value )
 
 const avatarIconMap: Record<AvatarKey, string> = {
   star: 'mdi-star',
