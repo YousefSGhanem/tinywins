@@ -124,16 +124,17 @@
 
 <script setup lang="ts">
 import MemberCard from '../components/MemberCard.vue'
-import {computed, ref} from 'vue'
+import {computed, onMounted, ref} from 'vue'
 import {isParentMode} from '../state/appState'
-import {members} from '../state/membersState'
-import type {Member, MemberColor, RoleType, AvatarKey}  from '../models/Member'
+import {members, loadMembers, addMember, updateMember, deleteMember} from '../state/membersState'
+import type {Member, MemberColor, MemberInput, RoleType, AvatarKey}  from '../models/Member'
 
 const visibleMembers = computed(() => {
   if( isParentMode.value ) return members.value
   return members.value.filter(m => m.roleType === 'CHILD')
 })
 
+onMounted(loadMembers)
 
 const dialogOpen = ref(false)
 
@@ -142,7 +143,7 @@ type MemberForm = Pick<Member, 'name' | 'color' | 'roleType' | 'avatarKey'>
 function createEmptyForm(): MemberForm {
   return {
     name: '',
-    color: 'member-teal',   // geändert: war 'secondary'
+    color: 'member-teal',
     roleType: 'CHILD',
     avatarKey: 'star'
   }
@@ -205,16 +206,10 @@ function closeDeleteDialog(){
   deleteDialogOpen.value = false
 }
 
-function confirmDeleteMember() {
+async function confirmDeleteMember() {
   if (!deletingMemberId.value) return
 
-  const index = members.value.findIndex(
-    member => member.id === deletingMemberId.value
-  )
-
-  if (index === -1) return
-
-  members.value.splice(index, 1)
+  await deleteMember(deletingMemberId.value)
 
   closeDeleteDialog()
 }
@@ -230,28 +225,21 @@ function resolveColor(): MemberColor {
   return form.value.color
 }
 
-function saveMember() {
+async function saveMember() {
   const trimmedName = form.value.name.trim()
   if (!trimmedName) return
 
-  const color = resolveColor()
+  const data: MemberInput = {
+    name: trimmedName,
+    color: resolveColor(),
+    roleType: form.value.roleType,
+    avatarKey: form.value.avatarKey
+  }
+
   if (editingMemberId.value) {
-    // Edit mode
-    const member = members.value.find(m => m.id === editingMemberId.value)
-    if (!member) return
-    member.name = trimmedName
-    member.color = color
-    member.roleType = form.value.roleType
-    member.avatarKey = form.value.avatarKey
+    await updateMember(editingMemberId.value, data)
   } else {
-    // Create mode
-    members.value.push({
-      id: crypto.randomUUID(),
-      name: trimmedName,
-      color,
-      roleType: form.value.roleType,
-      avatarKey: form.value.avatarKey
-    })
+    await addMember(data)
   }
 
   editingMemberId.value = null
