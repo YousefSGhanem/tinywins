@@ -4,7 +4,7 @@ import * as memberService from '../services/MemberService'
 
 export const members = ref<Member[]>([])
 export const loading = ref(false)
-export const error = ref<string | null> (null)
+export const error = ref<string | null>(null)
 
 async function run(action: () => Promise<void>): Promise<void> {
   loading.value = true
