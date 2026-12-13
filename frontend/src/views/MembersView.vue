@@ -18,7 +18,17 @@
     </v-card-title>
 
   </v-card>
-
+  <v-alert v-if="error" type="error" variant="tonal"
+           class="mb-4">
+    {{ error }}
+    <template #append>
+      <v-btn variant="text" @click="loadMembers()">
+        Reload
+      </v-btn>
+    </template>
+  </v-alert>
+  <v-progress-linear v-if="loading" indeterminate
+                     color="primary" class="mb-4" />
   <v-row>
     <v-col
       v-for="member in visibleMembers"
@@ -99,7 +109,7 @@
       <v-card-actions>
         <v-spacer/>
         <v-btn variant="text" @click="closeDialog">Cancel</v-btn>
-        <v-btn color="primary" variant="flat" @click="saveMember">Save</v-btn>
+        <v-btn color="primary" variant="flat" :loading="loading" @click="saveMember">Save</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -115,7 +125,7 @@
       <v-card-actions>
         <v-spacer/>
         <v-btn variant="text" @click="closeDeleteDialog">Cancel</v-btn>
-        <v-btn color="error" variant="flat" @click="confirmDeleteMember">Delete</v-btn>
+        <v-btn color="error" variant="flat" :loading="loading" @click="confirmDeleteMember">Delete</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -126,7 +136,15 @@
 import MemberCard from '../components/MemberCard.vue'
 import {computed, onMounted, ref} from 'vue'
 import {isParentMode} from '../state/appState'
-import {members, loadMembers, addMember, updateMember, deleteMember} from '../state/membersState'
+import {
+    members,
+    loading,
+    error,
+    loadMembers,
+    addMember,
+    updateMember,
+    deleteMember,
+} from '../state/membersState'
 import type {Member, MemberColor, MemberInput, RoleType, AvatarKey}  from '../models/Member'
 
 const visibleMembers = computed(() => {
